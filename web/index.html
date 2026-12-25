@@ -1,0 +1,25 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atyukti browser test</title>
+<h1>Atyukti browser test</h1>
+<pre id="out">Loading model (the first load can take a while)...</pre>
+<script type="module">
+import { AutoTokenizer, AutoModelForSequenceClassification, env }
+  from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
+
+env.allowRemoteModels = false;
+env.allowLocalModels = true;
+env.localModelPath = "./models/";
+
+const out = document.getElementById("out");
+try {
+  const tokenizer = await AutoTokenizer.from_pretrained("atyukti");
+  const model = await AutoModelForSequenceClassification.from_pretrained("atyukti", { dtype: "fp32" });
+  const { logits } = await model(await tokenizer("Coffee may lower risk."));
+  out.textContent = "Success. Four numbers: " + Array.from(logits.data).map(n => n.toFixed(3)).join(", ");
+} catch (err) {
+  out.textContent = "Failed: " + err.message;
+  console.error(err);
+}
+</script>
