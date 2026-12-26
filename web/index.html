@@ -1,32 +1,43 @@
 <!doctype html>
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atyukti browser test</title>
-<h1>Atyukti browser test</h1>
-<pre id="out">Loading model (the first load can take a while)...</pre>
-<script type="module">
-import { AutoTokenizer, AutoModelForSequenceClassification, env }
-  from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2";
+<title>Atyukti: does the headline claim more than the study?</title>
+<link rel="stylesheet" href="style.css">
+<main>
+  <h1>Atyukti</h1>
+  <p>Does the headline claim more than the study does? Your text stays on your device.</p>
 
-env.allowRemoteModels = false;
-env.allowLocalModels = true;
-env.localModelPath = "./models/";
+  <p class="examples">Try an example:
+    <button type="button" data-example="chocolate">Chocolate</button>
+    <button type="button" data-example="mice">Mouse study</button>
+    <button type="button" data-example="shifts">Night shifts</button>
+  </p>
 
-const out = document.getElementById("out");
-try {
-  const tokenizer = await AutoTokenizer.from_pretrained("atyukti");
-  const model = await AutoModelForSequenceClassification.from_pretrained("atyukti", { dtype: "q8" });
-  const names = ["0: no link", "1: linked", "2: may cause", "3: causes"];
-  const lines = [];
-  for (const text of ["We measured coffee intake in adults.", "Coffee is associated with longer life.",
-                      "Coffee may lower the risk of disease.", "Coffee prevents disease."]) {
-    const { logits } = await model(await tokenizer(text));
-    const p = Array.from(logits.data);
-    lines.push(names[p.indexOf(Math.max(...p))] + "  |  " + text);
-  }
-  out.textContent = lines.join("\n");
-} catch (err) {
-  out.textContent = "Failed: " + err.message;
-  console.error(err);
-}
-</script>
+  <label for="headline">Headline</label>
+  <textarea id="headline" rows="2"></textarea>
+  <label for="abstract">Study abstract</label>
+  <textarea id="abstract" rows="8"></textarea>
+  <button type="button" id="check" disabled>Check headline</button>
+  <p id="status" role="status">Loading the model…</p>
+
+  <section id="results" hidden aria-live="polite">
+    <h2 id="verdict"></h2>
+    <p><strong>Headline</strong> <span id="headline-label"></span></p>
+    <div class="bar" id="headline-bar" aria-hidden="true"></div>
+    <p><strong>Study</strong> <span id="abstract-label"></span></p>
+    <div class="bar" id="abstract-bar" aria-hidden="true"></div>
+    <p class="soft">Study sentence scored: <q id="sentence"></q></p>
+    <h2>Fine print</h2>
+    <ul id="flags"></ul>
+    <p id="absent"></p>
+  </section>
+
+  <footer>
+    <p>This compares wording only. It does not check whether the study is correct, and the model can misread a sentence.</p>
+    <p id="cutoffs"></p>
+    <p>Training data: Yu, Li and Wang (2019). Released under GPL-3.0.</p>
+  </footer>
+</main>
+<script type="module" src="app.js"></script>
+</html>

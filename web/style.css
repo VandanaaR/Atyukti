@@ -1,0 +1,27 @@
+:root { color-scheme: light dark; --page:#f5f7fa; --card:#fff; --ink:#16213a; --soft:#56617a; --line:#c9d0dd; --mark:#ffd43b; }
+@media (prefers-color-scheme: dark) { :root { --page:#121826; --card:#1b2335; --ink:#eef1f7; --soft:#a9b3c9; --line:#3a4560; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--page); color:var(--ink); font:1rem/1.55 system-ui, sans-serif; }
+main { max-width:44rem; margin:auto; padding:2rem 1rem 3rem; }
+h1 { font:700 2.4rem/1.1 Georgia, serif; margin:0 0 .25rem; }
+h2 { font:700 1.3rem/1.3 Georgia, serif; }
+p { margin:.5rem 0; }
+label { display:block; font-weight:600; margin:1.25rem 0 .35rem; }
+textarea { width:100%; padding:.75rem; border:1px solid var(--line); border-radius:4px; background:var(--card); color:var(--ink); font:inherit; resize:vertical; }
+#headline { font:700 1.35rem/1.35 Georgia, serif; }
+button { font:inherit; padding:.35rem .8rem; border:1px solid var(--ink); border-radius:4px; background:transparent; color:var(--ink); cursor:pointer; }
+#check { display:block; margin:1rem 0 .5rem; padding:.7rem 1.6rem; background:var(--ink); color:var(--page); font-weight:600; }
+button:disabled { opacity:.45; cursor:default; }
+:focus-visible { outline:3px solid #3b82f6; outline-offset:2px; }
+.examples { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; }
+.soft, #status, #absent { color:var(--soft); }
+#results { border-top:3px solid var(--ink); margin-top:1.5rem; }
+#verdict.over { background:var(--mark); color:#16213a; padding:0 .3rem; }
+.bar { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+.bar span { height:1.1rem; border:1px solid var(--line); background:var(--card); }
+.bar span.on { background:var(--ink); border-color:var(--ink); }
+.bar span.over { background:var(--mark); border-color:var(--mark); }
+ul { list-style:none; padding:0; }
+li { border-left:4px solid var(--mark); background:var(--card); padding:.6rem .9rem; margin:.6rem 0; }
+li q { display:block; color:var(--soft); overflow-wrap:anywhere; }
+footer { margin-top:2rem; border-top:1px solid var(--line); font-size:.9rem; color:var(--soft); }
