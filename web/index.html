@@ -15,9 +15,16 @@ env.localModelPath = "./models/";
 const out = document.getElementById("out");
 try {
   const tokenizer = await AutoTokenizer.from_pretrained("atyukti");
-  const model = await AutoModelForSequenceClassification.from_pretrained("atyukti", { dtype: "fp32" });
-  const { logits } = await model(await tokenizer("Coffee may lower risk."));
-  out.textContent = "Success. Four numbers: " + Array.from(logits.data).map(n => n.toFixed(3)).join(", ");
+  const model = await AutoModelForSequenceClassification.from_pretrained("atyukti", { dtype: "q8" });
+  const names = ["0: no link", "1: linked", "2: may cause", "3: causes"];
+  const lines = [];
+  for (const text of ["We measured coffee intake in adults.", "Coffee is associated with longer life.",
+                      "Coffee may lower the risk of disease.", "Coffee prevents disease."]) {
+    const { logits } = await model(await tokenizer(text));
+    const p = Array.from(logits.data);
+    lines.push(names[p.indexOf(Math.max(...p))] + "  |  " + text);
+  }
+  out.textContent = lines.join("\n");
 } catch (err) {
   out.textContent = "Failed: " + err.message;
   console.error(err);
